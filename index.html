@@ -39,45 +39,50 @@
   .brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.6px;text-transform:uppercase;margin-top:1px}
   .streak{
     display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#ffd9a8;
+    font-variant-numeric:tabular-nums;
     background:rgba(255,180,84,.1);border:1px solid rgba(255,180,84,.22);
     padding:7px 11px;border-radius:999px;white-space:nowrap;
   }
+  .streak svg{width:13px;height:13px;flex:none}
   .streak.off{color:var(--muted);background:var(--panel);border-color:var(--line)}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px)}
   .hero{padding:22px 18px 16px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
   .orb{position:relative;width:min(68vw,268px);aspect-ratio:1;border-radius:50%;isolation:isolate}
-  .orb::before{
-    content:"";position:absolute;inset:0;border-radius:50%;
-    background:conic-gradient(from -90deg, var(--cyan) calc(var(--p)*3.6deg), rgba(255,255,255,.07) 0);
-    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 11px), #000 calc(100% - 10px));
-            mask:radial-gradient(farthest-side, transparent calc(100% - 11px), #000 calc(100% - 10px));
-    transition:--p .6s ease; filter:drop-shadow(0 0 14px rgba(87,230,255,.22));
+  .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);transform-origin:50% 50%;z-index:3;pointer-events:none}
+  .ring circle{fill:none;stroke-width:3.6}
+  .ring .track{stroke:rgba(255,255,255,.075)}
+  .ring .prog{
+    stroke:url(#ringGrad);stroke-linecap:round;
+    stroke-dasharray:292.17;stroke-dashoffset:292.17;
+    transition:stroke-dashoffset .65s cubic-bezier(.2,.8,.2,1);
+    filter:drop-shadow(0 0 5px rgba(87,230,255,.45));
   }
-  @property --p{syntax:"<number>";inherits:false;initial-value:0}
   .orb::after{
-    content:"";position:absolute;inset:16px;border-radius:50%;
+    content:"";position:absolute;inset:7%;border-radius:50%;
     background:radial-gradient(120% 90% at 50% 0%, #0d2538, #071725 70%);
     box-shadow:inset 0 0 40px rgba(0,0,0,.55);z-index:0;
   }
-  .water{position:absolute;inset:16px;border-radius:50%;overflow:hidden;z-index:1}
+  .water{position:absolute;inset:7%;border-radius:50%;overflow:hidden;z-index:1}
   .water .fill{
     position:absolute;left:0;right:0;bottom:0;height:var(--h);min-height:0;
-    background:linear-gradient(180deg, rgba(87,230,255,.72), rgba(47,124,246,.9));
-    transition:height .65s cubic-bezier(.2,.8,.2,1);
-    box-shadow:0 -1px 0 rgba(255,255,255,.35) inset;
+    background:linear-gradient(180deg, rgba(98,237,255,.92), rgba(48,128,255,.98));
+    transition:height .65s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
   }
-  .water .fill::before,.water .fill::after{
-    content:"";position:absolute;left:-50%;width:200%;height:34px;top:-17px;border-radius:45%;
-    background:radial-gradient(ellipse at 50% 100%, rgba(120,240,255,.55), rgba(120,240,255,0) 70%);
-    animation:slosh 7s linear infinite;
+  .wave{
+    position:absolute;left:0;top:-16px;width:200%;height:18px;transition:opacity .4s ease;
+    animation:waveMove 9s linear infinite;pointer-events:none;
   }
-  .water .fill::after{animation-duration:11s;animation-direction:reverse;opacity:.55;top:-14px}
-  @keyframes slosh{from{transform:translateX(-12%) rotate(0)}50%{transform:translateX(6%) rotate(1.5deg)}to{transform:translateX(-12%) rotate(0)}}
-  .readout{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-shadow:0 2px 18px rgba(3,12,20,.55)}
+  @keyframes waveMove{to{transform:translateX(-50%)}}
+  .readout{
+    position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    pointer-events:none;text-shadow:0 2px 18px rgba(3,12,20,.7);
+    background:radial-gradient(ellipse at 50% 48%, rgba(4,14,24,.36) 0%, rgba(4,14,24,.16) 42%, transparent 68%);
+    border-radius:50%;
+  }
   .readout .big{font-size:clamp(38px,12vw,52px);font-weight:750;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1}
-  .readout .big span{font-size:.38em;font-weight:600;letter-spacing:0;opacity:.75;margin-left:3px}
-  .readout .goal{margin-top:7px;font-size:13px;color:#cfe9fa;opacity:.8;font-weight:550}
-  .readout .pct{margin-top:2px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--cyan);font-weight:700;opacity:.9}
+  .readout .big span{font-size:.38em;font-weight:600;letter-spacing:0;opacity:.75;margin-left:6px}
+  .readout .goal{margin-top:7px;font-size:13px;color:#cfe9fa;opacity:.85;font-weight:550}
+  .readout .pct{margin-bottom:7px;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#bff4ff;font-weight:700;opacity:.95}
   .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px;width:100%}
   .chip{
     appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--ink);
@@ -153,7 +158,7 @@
   .stepper button:active{background:rgba(255,255,255,.1)}
   .stepper input{width:64px;background:none;border:0;color:var(--ink);font:inherit;font-weight:700;text-align:center;outline:none;font-variant-numeric:tabular-nums}
   .seg{display:flex;background:rgba(255,255,255,.06);border-radius:12px;padding:3px;gap:2px}
-  .seg button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer}
+  .seg button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}
   .seg button.on{background:rgba(87,230,255,.16);color:var(--cyan)}
   .sheet .actions{display:flex;gap:9px;margin-top:20px}
   .sheet .actions .btn{flex:1;padding:13px}
@@ -169,7 +174,8 @@
     box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.4,.4,1);
   }
   .celebrate.on .msg{transform:scale(1)}
-  .celebrate .msg b{display:block;font-size:17px}
+  .celebrate .msg b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;color:#dff8ff}
+  .celebrate .msg b svg{width:16px;height:16px;color:var(--cyan);filter:drop-shadow(0 0 6px rgba(87,230,255,.6))}
   .celebrate .msg span{font-size:12.5px;color:#a8c8dd}
   .drop{position:fixed;top:-20px;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--cyan);opacity:.85;pointer-events:none;z-index:55;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110dvh) rotate(240deg);opacity:0}}
@@ -184,7 +190,10 @@
       <h1>Tide<small id="todayLabel">Today</small></h1>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
-      <div class="streak off" id="streak" title="Days in a row at goal">🔥 <span>0</span></div>
+      <div class="streak off" id="streak" title="Days in a row at goal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span>0</span>
+      </div>
       <button class="gear" id="openSettings" aria-label="Settings">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.05A1.7 1.7 0 0 0 10.08 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.05a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.02Z"/></svg>
       </button>
@@ -192,12 +201,28 @@
   </header>
 
   <main class="card hero">
-    <div class="orb" id="orb" style="--p:0">
-      <div class="water"><div class="fill" id="fill" style="--h:0%"></div></div>
+    <div class="orb" id="orb">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8af3ff"/>
+            <stop offset="1" stop-color="#3a86ff"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="50" cy="50" r="46.5"/>
+        <circle class="prog" id="ringProg" cx="50" cy="50" r="46.5"/>
+      </svg>
+      <div class="water">
+        <div class="fill" id="fill" style="--h:0%">
+          <svg class="wave" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 9 Q30 1 60 9 T120 9 T180 9 T240 9 V18 H0 Z" fill="#5fe6ff" fill-opacity=".96"/>
+          </svg>
+        </div>
+      </div>
       <div class="readout">
+        <div class="pct" id="pctLine">0%</div>
         <div class="big"><span id="totalNum">0</span><span id="unitLabel">ml</span></div>
         <div class="goal" id="goalLine">of 2,000 ml</div>
-        <div class="pct" id="pctLine">0%</div>
       </div>
     </div>
 
@@ -210,7 +235,7 @@
 
     <form class="custom" id="customForm">
       <div class="field">
-        <input id="customAmt" type="number" inputmode="numeric" min="1" max="5000" placeholder="Custom amount" aria-label="Custom amount">
+        <input id="customAmt" type="number" inputmode="numeric" min="1" max="5000" placeholder="Amount" aria-label="Custom amount">
         <span class="unit" id="inputUnit">ml</span>
       </div>
       <button class="btn primary" type="submit">Add</button>
@@ -236,7 +261,12 @@
 </div>
 
 <div class="celebrate" id="celebrate" aria-hidden="true">
-  <div class="msg"><b>Goal reached 💧</b><span>Beautifully hydrated.</span></div>
+  <div class="msg">
+    <b>Goal reached
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg>
+    </b>
+    <span>Beautifully hydrated.</span>
+  </div>
 </div>
 
 <dialog id="settings">
@@ -297,7 +327,7 @@
 
   /* ---------- render ---------- */
   const els = {
-    orb: $("#orb"), fill: $("#fill"), total: $("#totalNum"), goal: $("#goalLine"),
+    orb: $("#orb"), ring: $("#ringProg"), fill: $("#fill"), wave: $(".wave"), total: $("#totalNum"), goal: $("#goalLine"),
     pct: $("#pctLine"), unit: $("#unitLabel"), inputUnit: $("#inputUnit"),
     streak: $("#streak"), chart: $("#chart"), log: $("#log"), logCount: $("#logCount"),
     weekTotal: $("#weekTotal"), todayLabel: $("#todayLabel"), goalInput: $("#goalInput"),
@@ -314,8 +344,10 @@
     els.inputUnit.textContent = unitTxt();
     els.goal.textContent = `of ${fmt(state.goal)} ${unitTxt()}`;
     els.pct.textContent = `${Math.round(pct)}%${total >= state.goal ? " · goal met" : ""}`;
-    els.orb.style.setProperty("--p", pct.toFixed(1));
+    els.ring.style.strokeDashoffset = (292.17 * (1 - pct / 100)).toFixed(2);
     els.fill.style.setProperty("--h", pct.toFixed(1) + "%");
+    els.fill.style.opacity = pct > 0 ? "1" : "0";
+    els.wave.style.opacity = pct >= 99.5 ? "0" : "1";
 
     // quick chip labels adapt to unit
     document.querySelectorAll("#quickAdd .chip").forEach((b) => {
